@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="background-glow"></div>
+
+<div class="container">
+
+    <div class="header-card">
+        <h1>💸 Expense Tracker</h1>
+        <p>Track your spending beautifully</p>
+    </div>
+
+    <div class="summary-card">
+        <h2>Total Spending</h2>
+        <div class="amount">₹ {{ total }}</div>
+    </div>
+
+    <div class="form-card">
+        <form action="/add" method="POST">
+            <input type="text" name="title" placeholder="Expense Title" required>
+
+            <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+
+            <select name="category">
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Entertainment</option>
+                <option>Other</option>
+            </select>
+
+            <button type="submit">Add Expense</button>
+        </form>
+    </div>
+
+    <div class="expense-list">
+        {% for expense in expenses %}
+        <div class="expense-card">
+            <div>
+                <h3>{{ expense[1] }}</h3>
+                <p>{{ expense[3] }}</p>
+            </div>
+
+            <div class="expense-right">
+                <span>₹ {{ expense[2] }}</span>
+                <a href="/delete/{{ expense[0] }}">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

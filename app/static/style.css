@@ -1,0 +1,74 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.background-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: rgba(59, 130, 246, 0.3);
+    border-radius: 50%;
+    filter: blur(120px);
+    top: -100px;
+    right: -100px;
+    z-index: -1;
+    animation: floatGlow 6s infinite alternate;
+}
+
+@keyframes floatGlow {
+    from {
+        transform: translateY(0px);
+    }
+    to {
+        transform: translateY(50px);
+    }
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+.header-card {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header-card h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.header-card p {
+    color: #94a3b8;
+}
+
+.summary-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    transition: 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.amount {
+    font-size: 40px;
+}

@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql
+    container_name: backend
+    networks:
+      - net
+    volumes:
+      - demovol:/var/lib/mysql
+      - D:/dockerdemo/Expense-tracker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+#      MYSQL_USER: root
+#      MYSQL_PASSWORD: root
+      MYSQL_DATABASE: demodb
+    restart: always
+    ports:
+      - "3306:3306"
+  web:
+    build: .
+    container_name: frontend
+    networks:
+      - net
+    environment:
+      MYSQL_HOST: backend
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DATABASE: demodb
+    restart: always
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mysql
+
+networks:
+  net:
+volumes:
+  demovol:
+    
